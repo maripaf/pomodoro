@@ -284,3 +284,41 @@ body {
   }
 
 }
+
+@media (max-width: 480px) {
+  .container {
+    padding: 56px 16px 24px;
+
+    .menu ul {
+      width: min(400px, calc(100vw - 32px));
+
+      li {
+        padding: 0 8px;
+        font-size: clamp(12px, 3.5vw, 14px);
+      }
+    }
+
+    .timer {
+      width: min(250px, 80vw, 42vh);
+      height: min(250px, 80vw, 42vh);
+
+      .counter {
+        font-size: clamp(44px, 16vw, 60px);
+      }
+
+      button {
+        padding: 10px 16px;
+        letter-spacing: 0.25rem;
+      }
+    }
+
+    .status {
+      max-width: 100%;
+      text-align: center;
+
+      span:not(.sound-status) {
+        font-size: clamp(16px, 5vw, 20px);
+      }
+    }
+  }
+}
