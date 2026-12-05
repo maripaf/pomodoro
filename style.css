@@ -193,17 +193,44 @@ body {
   .timer {
     width: 250px;
     height: 250px;
-    border-radius: 50%;
+    position: relative;
+    border-radius: 48% 52% 50% 50% / 44% 44% 56% 56%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(
+    --timer-background: linear-gradient(
       125deg,
       rgba(91, 13, 117, 1) 0%,
       rgba(49, 8, 64, 1) 100%
     );
+    background: var(--timer-background);
     flex-direction: column;
     font-family: "Akaya Telivigala", sans-serif;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 64px;
+      height: 38px;
+      transform: translateX(-50%);
+      background: var(--timer-background);
+      clip-path: polygon(
+        50% 100%,
+        40% 58%,
+        8% 72%,
+        29% 42%,
+        0 20%,
+        38% 35%,
+        50% 0,
+        62% 35%,
+        100% 20%,
+        71% 42%,
+        92% 72%,
+        60% 58%
+      );
+    }
 
     .counter {
       font-size: 60px;
