@@ -11,7 +11,7 @@ var default_durations = {
 var durations = { ...default_durations };
 var duration_storage_key = "pomodoroDurations";
 var subscription_storage_key = "pomodoroPushSubscriptionId";
-var push_backend_url = "https://pomodoro-push.YOUR_SUBDOMAIN.workers.dev";
+var push_backend_url = "https://pomodoro-push.maripomo.workers.dev";
 var audio_context = null;
 var sound_status = document.getElementById("sound_status");
 

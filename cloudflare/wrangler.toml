@@ -12,4 +12,4 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "pomodoro-timers"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "0f473cb3-e552-4571-9213-0b13c3c92ac3"
