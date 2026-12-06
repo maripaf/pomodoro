@@ -7,7 +7,8 @@
   </defs>
   <rect width="512" height="512" fill="#5b0d75"/>
   <g transform="translate(68.5 72.5) scale(1.5)">
-    <path d="M120 0 A120 110 0 0 0 0 110 A125 140 0 0 0 125 250 A125 140 0 0 0 250 110 A130 110 0 0 0 120 0Z" fill="url(#timer-background)"/>
-    <path d="M32 38 25.6 22.04 5.12 27.36 18.56 15.96 0 7.6 24.32 13.3 32 0 39.68 13.3 64 7.6 45.44 15.96 58.88 27.36 38.4 22.04Z" transform="translate(93 -12)" fill="url(#timer-background)"/>
+    <path d="M120 0 A120 110 0 0 0 0 110 A125 140 0 0 0 125 250 A125 140 0 0 0 250 110 A130 110 0 0 0 120 0Z" fill="url(#timer-background)" stroke="white" stroke-width="2"/>
+    <path d="M32 38 25.6 22.04 5.12 27.36 18.56 15.96 0 7.6 24.32 13.3 32 0 39.68 13.3 64 7.6 45.44 15.96 58.88 27.36 38.4 22.04Z" transform="translate(93 -12)" fill="url(#timer-background)" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+    <text x="125" y="145" fill="white" font-family="Akaya Telivigala, sans-serif" font-size="60" text-anchor="middle">25</text>
   </g>
 </svg>
