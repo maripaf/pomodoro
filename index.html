@@ -5,10 +5,42 @@
 <head>
   <title>Pomodoro</title>
   <meta charset="utf-8" />
-	<link rel="stylesheet" type="text/css" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b0d75" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/pomodoro/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/pomodoro/icons/icon-180.png" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.init({
+        appId: "87c7507c-8e56-4fe6-a521-fb20069207b3",
+        safari_web_id: "web.onesignal.auto.67fef31a-7360-4fd8-9645-1463ac233cef",
+        serviceWorkerPath: "pomodoro/OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "/pomodoro/" },
+        notifyButton: {
+          enable: true,
+        },
+      });
+    });
+  </script>
 </head>
 
 <body>
+<div class="app-menu">
+  <details>
+    <summary aria-label="Menu">
+      <span class="menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </summary>
+    <button id="customize_button" type="button">Customize</button>
+  </details>
+</div>
 <div class="container">
   <div class="title">
     <h1> Pomodoro </h1>
@@ -33,12 +65,60 @@
   </div>
   <div class="status">
     <span id="status_text"><b></b></span>
+    <span class="sound-status" id="sound_status" role="status" aria-live="polite"></span>
+    <span class="notification-status" id="notification_status" role="status" aria-live="polite"></span>
     <span class="next"><b>Coming next:</b> <span id="next_status"></span></span>
     <div class="reset">
       <button onclick="reset()">RESET</button>
     </div>
   </div>
 </div>
+<dialog class="customize-dialog" id="customize_dialog">
+  <button class="dialog-close" id="close_customize" type="button">Close</button>
+  <form id="duration_form">
+    <fieldset>
+      <legend>Customize Pomodoro</legend>
+      <label for="work_duration">Work (minutes)</label>
+      <input
+        id="work_duration"
+        name="work_duration"
+        type="number"
+        min="1"
+        step="1"
+        required
+      />
+      <label for="short_break_duration">Short break (minutes)</label>
+      <input
+        id="short_break_duration"
+        name="short_break_duration"
+        type="number"
+        min="1"
+        step="1"
+        required
+      />
+      <label for="long_break_duration">Long break (minutes)</label>
+      <input
+        id="long_break_duration"
+        name="long_break_duration"
+        type="number"
+        min="1"
+        step="1"
+        required
+      />
+      <label for="cycles_before_long_break">Work cycles before long break</label>
+      <input
+        id="cycles_before_long_break"
+        name="cycles_before_long_break"
+        type="number"
+        min="1"
+        step="1"
+        required
+      />
+      <span id="duration_message" role="status" aria-live="polite"></span>
+      <button type="submit">SAVE CHANGES</button>
+    </fieldset>
+  </form>
+</dialog>
 <script src="pomodoro.js"></script>
 </body>
 </html>

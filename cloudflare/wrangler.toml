@@ -1,0 +1,15 @@
+name = "pomodoro-push"
+main = "worker.js"
+compatibility_date = "2026-12-05"
+
+[vars]
+ONESIGNAL_APP_ID = "87c7507c-8e56-4fe6-a521-fb20069207b3"
+ALLOWED_ORIGIN = "https://maripaf.github.io"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pomodoro-timers"
+database_id = "0f473cb3-e552-4571-9213-0b13c3c92ac3"
