@@ -15,55 +15,55 @@ body {
   top: 16px;
   left: 16px;
   z-index: 1;
+}
 
-  details {
-    position: relative;
-  }
+.app-menu details {
+  position: relative;
+}
 
-  summary {
-    list-style: none;
-    display: flex;
-    width: 48px;
-    height: 40px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 20px;
-    cursor: pointer;
-  }
+.app-menu summary {
+  list-style: none;
+  display: flex;
+  width: 48px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  cursor: pointer;
+}
 
-  .menu-icon {
-    display: flex;
-    width: 18px;
-    flex-direction: column;
-    gap: 4px;
+.app-menu .menu-icon {
+  display: flex;
+  width: 18px;
+  flex-direction: column;
+  gap: 4px;
+}
 
-    span {
-      display: block;
-      width: 100%;
-      height: 2px;
-      border-radius: 2px;
-      background: white;
-    }
-  }
+.app-menu .menu-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: white;
+}
 
-  summary::-webkit-details-marker {
-    display: none;
-  }
+.app-menu summary::-webkit-details-marker {
+  display: none;
+}
 
-  button {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    min-width: 130px;
-    padding: 10px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 8px;
-    background: #5b0d75;
-    color: white;
-    text-align: left;
-    cursor: pointer;
-  }
+.app-menu button {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 130px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  background: #5b0d75;
+  color: white;
+  text-align: left;
+  cursor: pointer;
 }
 
 .customize-dialog {
@@ -73,55 +73,55 @@ body {
   border-radius: 16px;
   background: #5b0d75;
   color: white;
+}
 
-  &::backdrop {
-    background: rgba(0, 0, 0, 0.6);
-  }
+.customize-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
 
-  .dialog-close {
-    display: block;
-    margin: 0 0 12px auto;
-    padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 16px;
-    background: none;
-    color: white;
-    cursor: pointer;
-  }
+.customize-dialog .dialog-close {
+  display: block;
+  margin: 0 0 12px auto;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
 
-  fieldset {
-    display: grid;
-    grid-template-columns: 1fr 100px;
-    align-items: center;
-    gap: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 12px;
-    padding: 16px;
-  }
+.customize-dialog fieldset {
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  padding: 16px;
+}
 
-  input {
-    width: 100%;
-    padding: 6px;
-  }
+.customize-dialog input {
+  width: 100%;
+  padding: 6px;
+}
 
-  #duration_message,
-  button[type="submit"] {
-    grid-column: 1 / -1;
-  }
+.customize-dialog #duration_message,
+.customize-dialog button[type="submit"] {
+  grid-column: 1 / -1;
+}
 
-  #duration_message {
-    min-height: 1em;
-    font-size: 14px;
-  }
+.customize-dialog #duration_message {
+  min-height: 1em;
+  font-size: 14px;
+}
 
-  button[type="submit"] {
-    padding: 10px;
-    border: 1px solid white;
-    border-radius: 20px;
-    background: none;
-    color: white;
-    cursor: pointer;
-  }
+.customize-dialog button[type="submit"] {
+  padding: 10px;
+  border: 1px solid white;
+  border-radius: 20px;
+  background: none;
+  color: white;
+  cursor: pointer;
 }
 
 .title {
@@ -133,197 +133,195 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
 
-  .menu ul {
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0;
-    margin: 0;
-    height: 40px;
-    width: 400px;
-    border-radius: 24px;
-    margin-bottom: 20px;
+.container .menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  height: 40px;
+  width: 400px;
+  border-radius: 24px;
+  margin-bottom: 20px;
+}
 
-    li {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding: 0 30px;
-      font-size: 14px;
-      border-radius: 24px;
+.container .menu ul li {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  font-size: 14px;
+  border-radius: 24px;
+}
 
-      button {
-        background: none;
-        border: 0;
-        color: white;
-        outline: none;
-        cursor: pointer;
-        position: relative;
-        transition: all 500ms ease-in-out;
-      }
+.container .menu ul li button {
+  background: none;
+  border: 0;
+  color: white;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 500ms ease-in-out;
+}
 
-      button:after {
-        content: "";
+.container .menu ul li button:after {
+  content: "";
 
-        transition: inherit;
+  transition: inherit;
 
-        width: 35px;
-        height: 35px;
-        border-radius: 50%;
-        background: #b5109a;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #b5109a;
 
-        position: absolute;
-        top: -50%;
-        left: -10px;
+  position: absolute;
+  top: -50%;
+  left: -10px;
 
-        opacity: 0.3;
-        z-index: -1;
-      }
+  opacity: 0.3;
+  z-index: -1;
+}
 
-      .workActive:after {
-        width: calc(100% + 20px);
-        border-radius: 20px;
-        opacity: 1;
-      }
-    }
-  }
+.container .menu ul li .workActive:after {
+  width: calc(100% + 20px);
+  border-radius: 20px;
+  opacity: 1;
+}
 
-  .timer {
-    width: 250px;
-    height: 250px;
-    position: relative;
-    border-radius: 48% 52% 50% 50% / 44% 44% 56% 56%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    --timer-background: linear-gradient(
-      125deg,
-      rgba(91, 13, 117, 1) 0%,
-      rgba(49, 8, 64, 1) 100%
-    );
-    background: var(--timer-background);
-    flex-direction: column;
-    font-family: "Akaya Telivigala", sans-serif;
+.container .timer {
+  width: 250px;
+  height: 250px;
+  position: relative;
+  border-radius: 48% 52% 50% 50% / 44% 44% 56% 56%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --timer-background: linear-gradient(
+    125deg,
+    rgba(91, 13, 117, 1) 0%,
+    rgba(49, 8, 64, 1) 100%
+  );
+  background: var(--timer-background);
+  flex-direction: column;
+  font-family: "Akaya Telivigala", sans-serif;
+}
 
-    &::before {
-      content: "";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      width: 64px;
-      height: 38px;
-      transform: translateX(-50%);
-      background: var(--timer-background);
-      clip-path: polygon(
-        50% 100%,
-        40% 58%,
-        8% 72%,
-        29% 42%,
-        0 20%,
-        38% 35%,
-        50% 0,
-        62% 35%,
-        100% 20%,
-        71% 42%,
-        92% 72%,
-        60% 58%
-      );
-    }
+.container .timer::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 64px;
+  height: 38px;
+  transform: translateX(-50%);
+  background: var(--timer-background);
+  clip-path: polygon(
+    50% 100%,
+    40% 58%,
+    8% 72%,
+    29% 42%,
+    0 20%,
+    38% 35%,
+    50% 0,
+    62% 35%,
+    100% 20%,
+    71% 42%,
+    92% 72%,
+    60% 58%
+  );
+}
 
-    .counter {
-      font-size: 60px;
-    }
+.container .timer .counter {
+  font-size: 60px;
+}
 
-    button {
-      background: #b5109a;
-      border: none;
-      border-radius: 24px;
-      color: white;
-      text-transform: uppercase;
-      letter-spacing: 0.5rem;
-      margin-top: 20px;
-      padding: 10px 20px;
-      outline: none;
-      cursor: pointer;
-      font-weight: bold;
-    }
-  }
+.container .timer button {
+  background: #b5109a;
+  border: none;
+  border-radius: 24px;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5rem;
+  margin-top: 20px;
+  padding: 10px 20px;
+  outline: none;
+  cursor: pointer;
+  font-weight: bold;
+}
 
-  .status {
-    padding-top: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.container .status {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
 
-    span {
-      font-size: 20px;
-      padding-bottom: 40px;
-    }
+.container .status span {
+  font-size: 20px;
+  padding-bottom: 40px;
+}
 
-    .sound-status {
-      font-size: 14px;
-      padding-bottom: 0;
-    }
+.container .status .sound-status {
+  font-size: 14px;
+  padding-bottom: 0;
+}
 
-    .notification-status {
-      font-size: 14px;
-      padding-bottom: 0;
-    }
+.container .status .notification-status {
+  font-size: 14px;
+  padding-bottom: 0;
+}
 
-    .next {
-      color: #aea2b3;
-    }
-    .reset {
-      button {
-        height: 40px;
-        width: 160px;
-        font-size: 15px;
-        border-radius: 30px;
-        background: none;
-        color: white;
-      }
-    }
-  }
+.container .status .next {
+  color: #aea2b3;
+}
 
+.container .status .reset button {
+  height: 40px;
+  width: 160px;
+  font-size: 15px;
+  border-radius: 30px;
+  background: none;
+  color: white;
 }
 
 @media (max-width: 480px) {
   .container {
     padding: 56px 16px 24px;
+  }
 
-    .menu ul {
-      width: min(400px, calc(100vw - 32px));
+  .container .menu ul {
+    width: min(400px, calc(100vw - 32px));
+  }
 
-      li {
-        padding: 0 8px;
-        font-size: clamp(12px, 3.5vw, 14px);
-      }
-    }
+  .container .menu ul li {
+    padding: 0 8px;
+    font-size: clamp(12px, 3.5vw, 14px);
+  }
 
-    .timer {
-      width: min(250px, 80vw, 42vh);
-      height: min(250px, 80vw, 42vh);
+  .container .timer {
+    width: min(250px, 80vw, 42vh);
+    height: min(250px, 80vw, 42vh);
+  }
 
-      .counter {
-        font-size: clamp(44px, 16vw, 60px);
-      }
+  .container .timer .counter {
+    font-size: clamp(44px, 16vw, 60px);
+  }
 
-      button {
-        padding: 10px 16px;
-        letter-spacing: 0.25rem;
-      }
-    }
+  .container .timer button {
+    padding: 10px 16px;
+    letter-spacing: 0.25rem;
+  }
 
-    .status {
-      max-width: 100%;
-      text-align: center;
+  .container .status {
+    max-width: 100%;
+    text-align: center;
+  }
 
-      span:not(.sound-status):not(.notification-status) {
-        font-size: clamp(16px, 5vw, 20px);
-      }
-    }
+  .container .status span:not(.sound-status):not(.notification-status) {
+    font-size: clamp(16px, 5vw, 20px);
   }
 }
