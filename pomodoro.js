@@ -10,10 +10,13 @@ var default_durations = {
 };
 var durations = { ...default_durations };
 var duration_storage_key = "pomodoroDurations";
+var subscription_storage_key = "pomodoroPushSubscriptionId";
+var push_backend_url = "https://pomodoro-push.YOUR_SUBDOMAIN.workers.dev";
 var audio_context = null;
 var sound_status = document.getElementById("sound_status");
 
 var _timer = 0 * 60;
+var _ends_at = null;
 var countdown = setInterval(get_counter, 1000);
 
 var il_work = document.getElementById("work");
@@ -25,6 +28,7 @@ var customize_dialog = document.getElementById("customize_dialog");
 var close_customize = document.getElementById("close_customize");
 var duration_form = document.getElementById("duration_form");
 var duration_message = document.getElementById("duration_message");
+var notification_status = document.getElementById("notification_status");
 
 function is_valid_durations(value) {
   return (
@@ -144,6 +148,90 @@ function enable_sound() {
   }
 }
 
+function sync_remote_timer(action) {
+  if (push_backend_url.includes("YOUR_SUBDOMAIN")) {
+    if (action === "start") {
+      notification_status.textContent =
+        "Background alerts are not configured yet.";
+    }
+    return;
+  }
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function (OneSignal) {
+    if (!OneSignal.User || !OneSignal.User.PushSubscription) {
+      notification_status.textContent =
+        "OneSignal could not initialize. Reload the page and try again.";
+      return;
+    }
+
+    var subscription_id = OneSignal.User.PushSubscription.id;
+    if (!subscription_id) {
+      try {
+        subscription_id = localStorage.getItem(subscription_storage_key);
+      } catch (error) {
+        console.error("Could not read the saved push subscription ID.", error);
+        notification_status.textContent =
+          "Could not access saved notification settings.";
+        return;
+      }
+    }
+
+    if (!subscription_id) {
+      if (action === "start") {
+        notification_status.textContent =
+          "Tap the notification bell to enable background alerts.";
+      }
+      return;
+    }
+
+    if (action === "start") {
+      try {
+        localStorage.setItem(subscription_storage_key, subscription_id);
+      } catch (error) {
+        console.error("Could not save push subscription ID.", error);
+      }
+    }
+
+    var payload = {
+      action: action,
+      subscriptionId: subscription_id,
+    };
+
+    if (action === "start") {
+      payload.phase = _pomodoro
+        ? "work"
+        : _counter % durations.cycles_before_long_break > 0
+        ? "short_break"
+        : "long_break";
+      payload.remainingSeconds = _timer;
+      payload.workCount = _counter;
+      payload.durations = durations;
+      payload.notifyWhenHidden = document.hidden;
+    }
+
+    try {
+      var response = await fetch(push_backend_url + "/api/timer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      });
+      if (!response.ok) {
+        throw new Error("Timer backend returned HTTP " + response.status);
+      }
+      notification_status.textContent =
+        action === "start"
+          ? "Background alerts are ready."
+          : "Background alerts are paused.";
+    } catch (error) {
+      console.error("Could not update the background timer.", error);
+      notification_status.textContent =
+        "Could not update background alerts. Check your connection.";
+    }
+  });
+}
+
 function play_completion_sound(work_finished) {
   if (!audio_context || audio_context.state !== "running") {
     return;
@@ -211,15 +299,28 @@ function update_status() {
 }
 
 function get_counter() {
-  if (!_pause) {
-    if (_timer === 0) {
+  if (!_pause && _ends_at !== null) {
+    var now = Date.now();
+    var completed_phase = null;
+
+    while (_ends_at <= now) {
       if (_counter > 0) {
-        play_completion_sound(_pomodoro);
+        completed_phase = _pomodoro;
       }
       set_countdown();
+      _ends_at += _timer * 1000;
     }
-    _timer = _timer - 1;
+
+    if (completed_phase !== null) {
+      play_completion_sound(completed_phase);
+    }
+
+    _timer = Math.ceil((_ends_at - now) / 1000);
+    if (completed_phase !== null) {
+      sync_remote_timer("start");
+    }
   }
+
   let min = Math.floor(_timer / 60);
   let sec = _timer % 60;
   let sec_string = sec < 10 ? "0" + sec.toString() : sec.toString();
@@ -241,15 +342,37 @@ function get_counter() {
 }
 
 function start_pause_pomodoro() {
-  _pause = !_pause;
-  if (!_pause) {
+  if (_pause) {
+    if (_timer === 0) {
+      set_countdown();
+    }
+    _ends_at = Date.now() + _timer * 1000;
+    _pause = false;
     enable_sound();
+    sync_remote_timer("start");
+  } else {
+    get_counter();
+    _pause = true;
+    _ends_at = null;
+    sync_remote_timer("stop");
   }
+
+  get_counter();
 }
 
 function reset() {
   _timer = 0;
+  _ends_at = null;
   _counter = 0;
   _pomodoro = false;
   _pause = true;
+  sync_remote_timer("stop");
+  get_counter();
 }
+
+document.addEventListener("visibilitychange", function () {
+  if (!_pause) {
+    get_counter();
+    sync_remote_timer("start");
+  }
+});
